@@ -22,21 +22,7 @@ class Yabai < Formula
 
     # Keep Homebrew's normal bin linking away from the stable CLI symlink.
     libexec.install "#{buildpath}/bin/yabai"
-    (libexec/"yabai-stable-install").write stable_install_script
-    (libexec/"yabai-stable-install").chmod 0755
-    (pkgshare/"examples").install "#{buildpath}/examples/yabairc"
-    (pkgshare/"examples").install "#{buildpath}/examples/skhdrc"
-    man1.install "#{buildpath}/doc/yabai.1"
-  end
-
-  post_install_steps do
-    run "libexec/yabai-stable-install", base: :prefix,
-        args: ["{{HOMEBREW_PREFIX}}", "{{prefix}}"],
-        writable_paths: ["bin", "var/yabai"], writable_base: :homebrew_prefix
-  end
-
-  def stable_install_script
-    <<~SH
+    (libexec/"yabai-stable-install").write <<~SH
       #!/bin/sh
       set -eu
       [ "$#" -eq 2 ] || exit 64
@@ -73,6 +59,16 @@ class Yabai < Formula
       /bin/mv -f "$tmp" "$stable/yabai"
       /bin/mv -f "$link" "$cli"
     SH
+    (libexec/"yabai-stable-install").chmod 0755
+    (pkgshare/"examples").install "#{buildpath}/examples/yabairc"
+    (pkgshare/"examples").install "#{buildpath}/examples/skhdrc"
+    man1.install "#{buildpath}/doc/yabai.1"
+  end
+
+  post_install_steps do
+    run "libexec/yabai-stable-install", base: :prefix,
+        args: ["{{HOMEBREW_PREFIX}}", "{{prefix}}"],
+        writable_paths: ["bin", "var/yabai"], writable_base: :homebrew_prefix
   end
 
   def caveats
