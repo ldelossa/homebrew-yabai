@@ -1,10 +1,10 @@
 class Yabai < Formula
   desc "Tiling window manager for macOS based on binary space partitioning"
   homepage "https://github.com/ldelossa/yabai"
-  url "https://github.com/ldelossa/yabai/releases/download/v7.1.25-ldelossa.15/yabai-v7.1.25.tar.gz"
-  sha256 "32daa6434cba6a5e9e4c69c724a6f5d147d2280cb451abba9d4ef74befec8f1c"
+  url "https://github.com/ldelossa/yabai/releases/download/v7.1.25-ldelossa.17/yabai-v7.1.25.tar.gz"
+  sha256 "5ba29b431afe33370a993ff36be22ae0d02fe151f40b1c993b8ad16273c9573d"
   license "MIT"
-  revision 15
+  revision 17
   head "https://github.com/ldelossa/yabai.git"
 
   depends_on macos: :golden_gate
